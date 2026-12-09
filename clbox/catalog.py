@@ -17,6 +17,7 @@ class Mounted:
     receipt: Receipt
     header: Header
     payload: Extent
+    index: object
 
 
 class Catalog:
@@ -33,9 +34,9 @@ class Catalog:
     def end(self):
         self.incoming = False
 
-    def publish(self, header, evidence):
-        receipt = Receipt(self.next_number, header.format, header.count, header.size)
-        self.record = Mounted(receipt, header, evidence)
+    def publish(self, header, payload, index):
+        receipt = Receipt(self.next_number, header.format, header.count, payload.length)
+        self.record = Mounted(receipt, header, payload, index)
         self.next_number += 1
         return receipt
 

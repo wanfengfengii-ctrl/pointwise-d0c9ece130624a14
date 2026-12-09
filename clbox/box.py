@@ -26,8 +26,8 @@ class Box:
     def receive(self, fragments):
         self._catalog.begin()
         try:
-            header, evidence = ingest.receive(self._medium, fragments)
-            return self._catalog.publish(header, evidence)
+            header, payload, index = ingest.receive(self._medium, fragments)
+            return self._catalog.publish(header, payload, index)
         except BaseException:
             self._medium.discard()
             raise
